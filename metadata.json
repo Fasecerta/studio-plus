@@ -1,0 +1,6 @@
+{
+  "name": "Débora Araújo Studio",
+  "description": "Plataforma de agendamento online, portfólio, sorteios, carrossel de parcerias e gestão financeira para clínicas e estúdios de estética.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

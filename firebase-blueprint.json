@@ -1,0 +1,299 @@
+{
+  "entities": {
+    "StudioConfig": {
+      "title": "StudioConfig",
+      "description": "Configuracoes de marca, layout, contatos e horarios de funcionamento do estudio.",
+      "type": "object",
+      "properties": {
+        "studioName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 140 },
+        "heroTitle": { "type": "string", "maxLength": 120 },
+        "heroSubtitle": { "type": "string", "maxLength": 260 },
+        "logoUrl": { "type": "string", "maxLength": 250000 },
+        "backgroundImageUrl": { "type": "string", "maxLength": 250000 },
+        "heroImageUrl": { "type": "string", "maxLength": 250000 },
+        "themePreset": { "type": "string", "enum": ["rose-gold", "classic-ivory", "noir-gold", "custom"] },
+        "bgColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "surfaceColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "primaryColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "accentColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "whatsappNumber": { "type": "string", "maxLength": 25 },
+        "instagramHandle": { "type": "string", "maxLength": 60 },
+        "instagramUrl": { "type": "string", "maxLength": 240 },
+        "address": { "type": "string", "maxLength": 180 },
+        "openHour": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$", "maxLength": 5 },
+        "closeHour": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$", "maxLength": 5 },
+        "slotIntervalMinutes": { "type": "number" },
+        "workingDays": { "type": "array", "description": "Dias da semana abertos (0-6)" },
+        "seeded": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "studioName", "tagline", "themePreset", "bgColor", "surfaceColor",
+        "primaryColor", "accentColor", "whatsappNumber", "instagramHandle",
+        "openHour", "closeHour", "slotIntervalMinutes", "workingDays", "updatedAt"
+      ]
+    },
+    "ServiceCategory": {
+      "title": "ServiceCategory",
+      "description": "Modalidades do estudio como Unhas, Cabelo, Design de Sobrancelhas e Depilacao.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 180 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Procedimento estetico com preco e duracao vinculados a uma modalidade.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "categoryName": { "type": "string", "maxLength": 60 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "price": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["categoryId", "categoryName", "name", "price", "durationMinutes", "active", "createdAt", "updatedAt"]
+    },
+    "PublicSlot": {
+      "title": "PublicSlot",
+      "description": "Projecao publica sem PII dos horarios ocupados na agenda.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "time": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$", "maxLength": 5 },
+        "durationMinutes": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "blocked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "time", "durationMinutes", "status", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Agendamento completo com servicos selecionados e dados do cliente (protegido).",
+      "type": "object",
+      "properties": {
+        "clientUid": { "type": "string", "maxLength": 128 },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "clientPhone": { "type": "string", "minLength": 8, "maxLength": 25 },
+        "clientEmail": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "time": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$", "maxLength": 5 },
+        "services": { "type": "array", "description": "Lista de servicos selecionados (max 15)" },
+        "totalPrice": { "type": "number" },
+        "totalDurationMinutes": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "isRecordedInFinance": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "clientUid", "clientName", "clientPhone", "date", "time",
+        "services", "totalPrice", "totalDurationMinutes", "status",
+        "isRecordedInFinance", "createdAt", "updatedAt"
+      ]
+    },
+    "ClientProfile": {
+      "title": "ClientProfile",
+      "description": "Cadastro de clientes do estudio (CRM, restrito ao admin).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 25 },
+        "email": { "type": "string", "maxLength": 120 },
+        "instagram": { "type": "string", "maxLength": 60 },
+        "birthDate": { "type": "string", "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "createdAt", "updatedAt"]
+    },
+    "FinancialEntry": {
+      "title": "FinancialEntry",
+      "description": "Lancamento financeiro de entrada ou saida separado entre empresa e pessoal.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "scope": { "type": "string", "enum": ["business", "personal"] },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "paymentMethod": { "type": "string", "enum": ["pix", "cartao", "dinheiro", "transferencia"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "scope", "category", "description", "amount", "date", "createdAt", "updatedAt"]
+    },
+    "PortfolioItem": {
+      "title": "PortfolioItem",
+      "description": "Registro de servico realizado com foto e comentario da cliente.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "categoryName": { "type": "string", "maxLength": 60 },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "rating": { "type": "number" },
+        "procedureDate": { "type": "string", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "categoryName", "clientName", "comment", "imageUrl", "rating", "createdAt", "updatedAt"]
+    },
+    "CarouselItem": {
+      "title": "CarouselItem",
+      "description": "Slide de divulgacao no carrossel principal para parcerias ou promocoes.",
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["promo", "partner"] },
+        "partnerName": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "ctaLabel": { "type": "string", "maxLength": 40 },
+        "ctaUrl": { "type": "string", "maxLength": 240 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kind", "title", "subtitle", "imageUrl", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Giveaway": {
+      "title": "Giveaway",
+      "description": "Campanha de sorteio e promocao integrada ao Instagram.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "prize": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 400 },
+        "instagramPostUrl": { "type": "string", "maxLength": 240 },
+        "pagesToFollow": { "type": "array", "description": "Perfis @ do Instagram obrigatorios (max 10)" },
+        "requirements": { "type": "array", "description": "Regras como comentar, marcar amigas, curtir (max 10)" },
+        "drawDate": { "type": "string", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["active", "drawn", "closed"] },
+        "winnerHandle": { "type": "string", "maxLength": 60 },
+        "winnerName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "prize", "pagesToFollow", "requirements", "status", "createdAt", "updatedAt"]
+    },
+    "GiveawayEntry": {
+      "title": "GiveawayEntry",
+      "description": "Participante inscrito em um sorteio do Instagram.",
+      "type": "object",
+      "properties": {
+        "giveawayId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "participantUid": { "type": "string", "maxLength": 128 },
+        "instagramHandle": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 25 },
+        "commentPreview": { "type": "string", "maxLength": 200 },
+        "confirmedRequirements": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["giveawayId", "participantUid", "instagramHandle", "name", "confirmedRequirements", "createdAt"]
+    },
+    "StaffUser": {
+      "title": "StaffUser",
+      "description": "Usuario de acesso ao painel administrativo com hash de senha e papel.",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_.\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["admin", "profissional", "recepcao"] },
+        "passwordHash": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "passwordSalt": { "type": "string", "minLength": 8, "maxLength": 64 },
+        "linkedGoogleEmail": { "type": "string", "maxLength": 120 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["username", "displayName", "role", "passwordHash", "passwordSalt", "active", "createdAt", "updatedAt"]
+    },
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Documento de permissao de administrador Google no Firestore.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 120 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/studio_config/{configId}": {
+      "schema": { "$ref": "#/entities/StudioConfig" },
+      "description": "Configuracao geral e layout personalizavel do estudio (doc 'main')."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ServiceCategory" },
+      "description": "Modalidades cadastradas no estudio."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Servicos e precos por modalidade."
+    },
+    "/public_slots/{slotId}": {
+      "schema": { "$ref": "#/entities/PublicSlot" },
+      "description": "Horarios ocupados para consulta publica de disponibilidade sem PII."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Agendamentos completos com PII protegido."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/ClientProfile" },
+      "description": "Base de clientes do estudio."
+    },
+    "/financial_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/FinancialEntry" },
+      "description": "Movimentacoes financeiras separadas entre empresa e pessoal."
+    },
+    "/portfolio_items/{itemId}": {
+      "schema": { "$ref": "#/entities/PortfolioItem" },
+      "description": "Galeria de procedimentos realizados com foto e comentarios."
+    },
+    "/carousel_items/{itemId}": {
+      "schema": { "$ref": "#/entities/CarouselItem" },
+      "description": "Carrossel de parcerias e promocoes na pagina principal."
+    },
+    "/giveaways/{giveawayId}": {
+      "schema": { "$ref": "#/entities/Giveaway" },
+      "description": "Promocoes e sorteios do Instagram."
+    },
+    "/giveaway_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/GiveawayEntry" },
+      "description": "Inscricoes de participantes nos sorteios."
+    },
+    "/staff_users/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffUser" },
+      "description": "Usuarios do painel administrativo (admin/equipe)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Contas Google autorizadas como administradoras."
+    }
+  }
+}
